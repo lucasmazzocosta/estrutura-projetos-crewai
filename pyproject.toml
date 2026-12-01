@@ -1,0 +1,25 @@
+[project]
+name = "estrutura_projetos_crewai"
+version = "0.1.0"
+description = "estrutura_projetos_crewai using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=1.15.41,<2.0.0"
+]
+
+[project.scripts]
+estrutura_projetos_crewai = "estrutura_projetos_crewai.main:run"
+run_crew = "estrutura_projetos_crewai.main:run"
+train = "estrutura_projetos_crewai.main:train"
+replay = "estrutura_projetos_crewai.main:replay"
+test = "estrutura_projetos_crewai.main:test"
+run_with_trigger = "estrutura_projetos_crewai.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+project_id = "81f7d8d0-4802-4a50-8de1-79ade8ce5be1"
