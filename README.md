@@ -1,54 +1,67 @@
-# EstruturaProjetosCrewai Crew
+# Estrutura de Projetos CrewAI
 
-Welcome to the EstruturaProjetosCrewai Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Projeto de exemplo gerado com o [CrewAI](https://crewai.com) para entender a estrutura padrão de uma *crew* (equipe de agentes de IA que colaboram para executar tarefas).
 
-## Installation
+## Pré-requisitos
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
-
-First, if you haven't already, install uv:
+- Python `>=3.10` e `<3.14`
+- [uv](https://docs.astral.sh/uv/) e CLI do CrewAI instalados:
 
 ```bash
 pip install uv
+uv tool install crewai
 ```
 
-Next, navigate to your project directory and install the dependencies:
+## Comandos
 
-(Optional) Lock the dependencies and install them by using the CLI command:
 ```bash
+# 1. Cria o projeto (estrutura de pastas e arquivos)
+crewai create crew estrutura_projetos_crewai
+
+# 2. Instala as dependências (dentro da pasta do projeto)
 crewai install
-```
-### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
-
-- Modify `src/estrutura_projetos_crewai/config/agents.yaml` to define your agents
-- Modify `src/estrutura_projetos_crewai/config/tasks.yaml` to define your tasks
-- Modify `src/estrutura_projetos_crewai/crew.py` to add your own logic, tools and specific args
-- Modify `src/estrutura_projetos_crewai/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
-
-```bash
-$ crewai run
+# 3. Executa a crew
+crewai run
 ```
 
-This command initializes the estrutura_projetos_crewai Crew, assembling the agents and assigning them tasks as defined in your configuration.
+> Antes de executar, adicione sua chave de API (ex.: `OPENAI_API_KEY`) no arquivo `.env`.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+Sem modificações, a execução gera o arquivo `report.md` na raiz com o resultado de uma pesquisa sobre LLMs.
 
-## Understanding Your Crew
+## Estrutura do projeto
 
-The estrutura_projetos_crewai Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+```text
+estrutura_projetos_crewai/
+├── .env                        # Variáveis de ambiente (chaves de API, modelo)
+├── knowledge/
+│   └── user_preference.txt     # Base de conhecimento usada pelos agentes
+├── src/
+│   └── estrutura_projetos_crewai/
+│       ├── config/
+│       │   ├── agents.yaml     # Definição dos agentes (papel, objetivo, histórico)
+│       │   └── tasks.yaml      # Definição das tarefas (descrição, saída esperada, agente)
+│       ├── tools/
+│       │   └── custom_tool.py  # Ferramentas personalizadas para os agentes
+│       ├── crew.py             # Monta a crew: liga agentes, tarefas e processo
+│       └── main.py             # Ponto de entrada: inputs e funções run/train/replay/test
+├── tests/                      # Testes do projeto
+├── pyproject.toml              # Metadados, dependências e scripts do projeto
+├── uv.lock                     # Versões travadas das dependências
+└── report.md                   # Saída gerada pela execução da crew
+```
 
-## Support
+### Principais arquivos
 
-For support, questions, or feedback regarding the EstruturaProjetosCrewai Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+- **`config/agents.yaml`**: descreve cada agente — seu papel (`role`), objetivo (`goal`) e contexto (`backstory`).
+- **`config/tasks.yaml`**: descreve cada tarefa, a saída esperada e qual agente a executa.
+- **`crew.py`**: classe que carrega os YAMLs, cria agentes e tarefas e define como a crew é executada (ex.: sequencial).
+- **`main.py`**: define os inputs enviados à crew (ex.: o tema da pesquisa) e é chamado pelo `crewai run`.
+- **`tools/`**: local para criar ferramentas próprias que os agentes podem usar.
+- **`knowledge/`**: arquivos com informações extras que os agentes podem consultar.
+- **`.env`**: guarda credenciais; não deve ser versionado.
 
-Let's create wonders together with the power and simplicity of crewAI.
+## Links úteis
+
+- [Documentação do CrewAI](https://docs.crewai.com)
+- [Repositório no GitHub](https://github.com/crewAIInc/crewAI)
